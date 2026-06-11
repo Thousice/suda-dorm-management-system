@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>苏州大学学生宿舍管理系统</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 登录页 -->
+  <div id="loginPage" class="login-page">
+    <div class="login-container">
+      <div class="login-header">
+        <div class="login-logo">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h1>苏州大学</h1>
+        <p>学生宿舍管理系统</p>
+      </div>
+      <form id="loginForm" class="login-form" autocomplete="off">
+        <div class="login-field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input name="username" type="text" placeholder="请输入用户名" required autocomplete="off" />
+        </div>
+        <div class="login-field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          <input name="password" type="password" placeholder="请输入密码" required autocomplete="new-password" />
+        </div>
+        <div id="loginError" class="login-error"></div>
+        <button type="submit" id="loginBtn" class="login-btn">
+          <span class="btn-text">登 录</span>
+          <span class="btn-spinner" style="display:none"></span>
+        </button>
+      </form>
+      <div class="login-footer">
+        <span>默认账号：admin / admin123</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顶部栏 -->
+  <header class="brandbar">
+    <button id="sidebarToggle" class="menu-toggle" type="button" aria-label="收起导航" title="收起导航">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="brand-title">
+      <strong>苏州大学</strong>
+      <span>学生宿舍管理系统</span>
+    </div>
+
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换主题" title="切换日间/夜间模式">
+      <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+
+    <div class="user-profile" id="userProfile">
+      <img src="./admin-avatar.png" alt="管理员头像" />
+      <span id="loginName">管理员</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="opacity:0.7"><polyline points="6 9 12 15 18 9"/></svg>
+      <div class="user-menu" id="userMenu">
+        <button id="logoutBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          退出登录
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 左侧导航 -->
+  <aside class="sidebar">
+    <nav>
+      <button class="nav-item active" data-view="dashboard">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        总览
+      </button>
+      <button class="nav-item" data-view="students">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        学生住宿
+      </button>
+      <button class="nav-item" data-view="supervisors">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        宿管管理
+      </button>
+      <button class="nav-item" data-view="buildings">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/><line x1="9" y1="14" x2="9" y2="14.01"/><line x1="15" y1="14" x2="15" y2="14.01"/><path d="M9 18h6v4H9z"/></svg>
+        宿舍楼
+      </button>
+      <button class="nav-item" data-view="rooms">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        房间资源
+      </button>
+      <button class="nav-item" data-view="repairs">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        维修报修
+      </button>
+      <button class="nav-item" data-view="transfers">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        调宿申请
+      </button>
+      <button class="nav-item" data-view="bills">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/></svg>
+        电费缴费
+      </button>
+      <button class="nav-item" data-view="visitors">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        访客登记
+      </button>
+    </nav>
+  </aside>
+
+  <!-- 主要内容 -->
+  <main class="app">
+    <!-- 总览 -->
+    <section id="dashboard" class="view active">
+      <div class="stats-grid" id="statsGrid">
+        <!-- 加载占位 -->
+        <article class="stat-card"><div class="skeleton" style="height:80px;border-radius:12px"></div></article>
+    </div>
+      <div class="content-grid">
+        <div class="content-left">
+          <section class="panel">
+            <div class="panel-head">
+              <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>校区概况</h2>
+              <span>按校区统计学院、宿舍和学生</span>
+            </div>
+            <div id="campusStats" class="campus-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>宿舍楼入住率</h2>
+              <span>展示前 14 栋宿舍楼</span>
+            </div>
+            <div id="occupancyList" class="occupancy-list"></div>
+          </section>
+        </div>
+        <section class="panel announcement-panel">
+          <div class="panel-head">
+            <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>宿舍公告</h2>
+            <span>发布宿舍相关通知</span>
+          </div>
+          <form id="announcementForm" class="announcement-form">
+            <label>公告标题<input name="title" maxlength="80" placeholder="如：宿舍卫生检查安排" required /></label>
+            <label class="announcement-content">公告内容<textarea name="content" rows="3" maxlength="500" placeholder="请输入通知内容" required></textarea></label>
+            <div class="form-actions">
+              <button type="submit">发布公告</button>
+            </div>
+          </form>
+          <div id="announcementList" class="announcement-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 学生住宿 -->
+    <section id="students" class="view">
+      <section class="panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>学生住宿查询</h2>
+          <button id="addStudentBtn" class="secondary">新增学生</button>
+        </div>
+        <div class="toolbar">
+          <input id="studentKeyword" type="search" placeholder="姓名 / 学号 / 专业 / 学院..." />
+          <select id="campusFilter"></select>
+          <select id="collegeFilter"></select>
+          <select id="gradeFilter"></select>
+          <button id="studentSearchBtn" class="search-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>搜索</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>学号</th><th>姓名</th><th>学院专业</th><th>校区</th><th>住宿位置</th><th>入住时间</th><th>退住时间</th><th>分配状态</th><th>操作</th></tr></thead>
+            <tbody id="studentsTable"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel form-panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>入住登记</h2>
+          <span>记录入住时间；正在入住时退住时间为空</span>
+        </div>
+        <form id="checkInForm" class="checkin-form">
+          <label>学生<select name="studentId" required></select></label>
+          <label>房间<select name="roomId" required></select></label>
+          <label>床位号<input name="bedNo" type="number" min="1" placeholder="如 1" required /></label>
+          <label>入住时间<input name="checkInDate" type="date" value="2026-05-28" required /></label>
+          <label>退住时间<input name="checkOutDate" type="date" /></label>
+          <div id="checkInPreview" class="info-grid checkin-preview"></div>
+          <div class="form-actions checkin-actions">
+            <button type="submit">登记入住</button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <!-- 宿舍楼 -->
+    <section id="buildings" class="view">
+      <section class="panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/></svg>宿舍楼管理</h2>
+          <span>每栋楼固定 6 层，男女生宿舍分开</span>
+        </div>
+        <div class="toolbar slim">
+          <select id="buildingCampusFilter"></select>
+          <button id="buildingSearchBtn" class="search-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>搜索</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>校区</th><th>宿舍楼</th><th>性别</th><th>楼层</th><th>宿管</th><th>分配状态</th><th>房间/床位</th><th>操作</th></tr></thead>
+            <tbody id="buildingsTable"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel form-panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>新增宿舍楼</h2>
+          <span>维护宿舍楼基础信息并选择宿管</span>
+        </div>
+        <form id="buildingForm" class="form-grid">
+          <label>校区<select name="campusId" required></select></label>
+          <label>宿舍楼名<input name="name" required placeholder="如：东区1号楼" /></label>
+          <label>性别限制<select name="genderLimit"><option>男</option><option>女</option></select></label>
+          <label>宿管<select name="supervisorId"></select></label>
+          <div class="form-actions"><button type="submit">保存宿舍楼</button></div>
+        </form>
+      </section>
+    </section>
+
+    <!-- 宿管管理 -->
+    <section id="supervisors" class="view">
+      <section class="panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>宿管管理</h2>
+          <button id="addSupervisorBtn" class="secondary">新增宿管</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>姓名</th><th>性别</th><th>电话</th><th>入职时间</th><th>状态</th><th>负责楼栋</th><th>操作</th></tr></thead>
+            <tbody id="supervisorsTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- 房间资源 -->
+    <section id="rooms" class="view">
+      <section class="panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>房间资源</h2>
+          <span>房间号如 101、102、201、202、301</span>
+        </div>
+        <div class="toolbar room-toolbar">
+          <input id="roomKeyword" type="search" placeholder="房间号 / 宿舍楼 / 宿管 / 状态" />
+          <select id="roomCampusFilter"></select>
+          <select id="roomBuildingFilter"></select>
+          <button id="roomSearchBtn" class="search-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>搜索</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>校区</th><th>宿舍楼</th><th>房间号</th><th>楼层</th><th>类型</th><th>床位</th><th>住宿费</th><th>宿管</th><th>状态</th></tr></thead>
+            <tbody id="roomsTable"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel form-panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>新增房间</h2>
+        </div>
+        <form id="roomForm" class="form-grid">
+          <label>宿舍楼<select name="buildingId" required></select></label>
+          <label>房间号<input name="roomNo" placeholder="如 101" required /></label>
+          <label>楼层<input name="floor" type="number" min="1" max="6" required /></label>
+          <label>类型<select name="roomType"><option>四人间</option><option>六人间</option></select></label>
+          <label>容量<select name="capacity"><option value="4">4</option><option value="6">6</option></select></label>
+          <label>住宿费<select name="feePerSemester"><option value="500">500</option><option value="1000">1000</option><option value="1500">1500</option></select></label>
+          <label>状态<select name="status"><option>可入住</option><option>已满</option><option>维修中</option><option>停用</option></select></label>
+          <div class="form-actions"><button type="submit">保存房间</button></div>
+        </form>
+      </section>
+    </section>
+
+    <!-- 维修报修 -->
+    <section id="repairs" class="view">
+      <section class="panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>维修报修</h2>
+          <span>记录维修提交与处理进度</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>位置</th><th>报修人</th><th>物品</th><th>描述</th><th>优先级</th><th>状态</th><th>提交时间</th><th>处理时间</th><th>操作</th></tr></thead>
+            <tbody id="repairsTable"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel form-panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>提交维修单</h2>
+          <span>记录宿舍日常维修流程</span>
+        </div>
+        <form id="repairForm" class="form-grid">
+          <label>房间<select name="roomId" required></select></label>
+          <label>报修人<select name="reporterId"></select></label>
+          <label>物品<input name="itemName" placeholder="如：空调、门锁、照明灯" required /></label>
+          <label>优先级<select name="priority"><option>普通</option><option>紧急</option></select></label>
+          <label class="wide repair-description">描述<textarea name="description" rows="3" placeholder="请描述故障情况..." required></textarea></label>
+          <div class="form-actions"><button type="submit">提交维修</button></div>
+        </form>
+      </section>
+    </section>
+
+    <!-- 调宿申请 -->
+    <section id="transfers" class="view">
+      <section class="panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/></svg>调宿申请</h2>
+          <span>管理员查看学生调宿申请并处理状态</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>申请学生</th><th>学院专业</th><th>当前房间</th><th>目标房间</th><th>原因</th><th>状态</th><th>提交时间</th><th>处理时间</th><th>操作</th></tr></thead>
+            <tbody id="transfersTable"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel form-panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>新增调宿申请</h2>
+        </div>
+        <form id="transferForm" class="form-grid">
+          <label>申请学生<select name="studentId" required></select></label>
+          <label>目标房间<select name="targetRoomId" required></select></label>
+          <label class="wide repair-description">调宿原因<textarea name="reason" rows="3" placeholder="请说明调宿原因..." required></textarea></label>
+          <div class="form-actions"><button type="submit">提交申请</button></div>
+        </form>
+      </section>
+    </section>
+
+    <!-- 电费缴费 -->
+    <section id="bills" class="view">
+      <section class="panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/></svg>电费缴费</h2>
+          <span>无水费，电费分为空调用电和照明用电</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>位置</th><th>月份</th><th>空调电费</th><th>照明电费</th><th>合计</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="billsTable"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel form-panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>生成电费账单</h2>
+          <span>按房间生成月度账单</span>
+        </div>
+        <form id="billForm" class="form-grid">
+          <label>房间<select name="roomId" required></select></label>
+          <label>账单月份<input name="billMonth" type="month" value="2026-05" required /></label>
+          <label>空调电费<input name="acElectricityFee" type="number" min="0" step="0.1" placeholder="0.0" required /></label>
+          <label>照明电费<input name="lightingElectricityFee" type="number" min="0" step="0.1" placeholder="0.0" required /></label>
+          <div class="form-actions"><button type="submit">生成账单</button></div>
+        </form>
+      </section>
+    </section>
+
+    <!-- 访客登记 -->
+    <section id="visitors" class="view">
+      <section class="panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>访客登记</h2>
+          <span>宿舍安全管理辅助表</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>被访学生</th><th>学院</th><th>访客</th><th>关系</th><th>电话</th><th>进入时间</th><th>离开时间</th><th>操作</th></tr></thead>
+            <tbody id="visitorsTable"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel form-panel">
+        <div class="panel-head">
+          <h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>新增访客</h2>
+          <span>登记进出记录</span>
+        </div>
+        <form id="visitorForm" class="form-grid">
+          <label>被访学生<select name="studentId" required></select></label>
+          <label>访客姓名<input name="visitorName" placeholder="访客姓名" required /></label>
+          <label>访客电话<input name="visitorPhone" placeholder="访客电话" required /></label>
+          <label>关系<input name="relation" placeholder="如：父亲、朋友" required /></label>
+          <div class="form-actions"><button type="submit">登记访客</button></div>
+        </form>
+      </section>
+    </section>
+
+    <footer class="page-footer" id="quoteFooter">苏州大学学生宿舍管理系统</footer>
+  </main>
+
+  <!-- 弹窗 -->
+  <div id="studentModal" class="modal">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h2 id="studentModalTitle">学生信息维护</h2>
+        <button type="button" class="small secondary" data-close-modal="studentModal">关闭</button>
+      </div>
+      <form id="studentForm" class="form-grid modal-form">
+        <input type="hidden" name="id" />
+        <label>学院<select name="collegeId" required></select></label>
+        <label>学号<input name="studentNo" required /></label>
+        <label>姓名<input name="name" required /></label>
+        <label>性别<select name="gender"><option>男</option><option>女</option></select></label>
+        <label>专业<input name="major" required /></label>
+        <label>年级<input name="grade" placeholder="2024级" required /></label>
+        <label>班级<input name="className" required /></label>
+        <label>电话<input name="phone" required /></label>
+        <label>分配状态<select name="assignmentStatus"><option>已分配</option><option>未分配</option></select></label>
+        <label>状态<select name="status"><option>在校</option><option>休学</option><option>毕业</option></select></label>
+        <div class="form-actions">
+          <button type="button" id="resetStudentBtn" class="secondary">清空</button>
+          <button type="submit">保存学生</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="supervisorModal" class="modal">
+    <div class="modal-card compact-modal">
+      <div class="panel-head">
+        <h2 id="supervisorModalTitle">宿管信息维护</h2>
+        <button type="button" class="small secondary" data-close-modal="supervisorModal">关闭</button>
+      </div>
+      <form id="supervisorForm" class="form-grid modal-form">
+        <input type="hidden" name="id" />
+        <label>姓名<input name="name" required /></label>
+        <label>性别<select name="gender"><option>男</option><option>女</option></select></label>
+        <label>电话<input name="phone" required /></label>
+        <label>入职时间<input name="hireDate" type="date" required /></label>
+        <label>状态<select name="status"><option>在职</option><option>离职</option></select></label>
+        <div class="form-actions">
+          <button type="button" id="resetSupervisorBtn" class="secondary">清空</button>
+          <button type="submit">保存宿管</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 宿管分配弹窗 -->
+  <div id="assignmentModal" class="modal">
+    <div class="modal-card compact-modal">
+      <div class="panel-head">
+        <h2 id="assignmentModalTitle">宿管分配</h2>
+        <button type="button" class="small secondary" data-close-modal="assignmentModal">关闭</button>
+      </div>
+      <form id="assignmentForm" class="form-grid modal-form">
+        <input type="hidden" name="id" />
+        <label>宿舍楼<select name="buildingId" required></select></label>
+        <label>宿管<select name="supervisorId"></select></label>
+        <div class="form-actions">
+          <button type="submit">保存分配</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 提示框 -->
+  <div id="toast" class="toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
